@@ -79,6 +79,28 @@
             border-bottom-color: #fff;
         }
 
+        /* Midnight Madness banner -- madness.js hides it after the event */
+        .madness-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            padding: 14px 5%;
+            background: var(--af-red);
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+        }
+        .madness-banner[hidden], .madness-banner [hidden] { display: none; }
+        .madness-banner strong {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+        }
+        .madness-banner .madness-cta { font-weight: bold; text-decoration: underline; }
+        .madness-banner:hover { background: #a80000; }
+
         @media (max-width: 768px) {
             .hero { min-height: 60vh; }
             .side-nav-container { padding: 18vh 5% 30px; }
@@ -90,6 +112,14 @@
 
     <header id="site-header"></header>
 
+    <a class="madness-banner" href="madness.html" data-madness-phase="early regular closed">
+        <strong>Midnight Madness 5v5 Futsal</strong>
+        <span>February 5&ndash;6 at American Fork High School</span>
+        <span class="madness-cta" data-madness-phase="early">Register by Jan 1 and save $25</span>
+        <span class="madness-cta" data-madness-phase="regular" hidden>Register your team</span>
+        <span class="madness-cta" data-madness-phase="closed" hidden>Tournament info</span>
+    </a>
+
     <main class="hero">
         <div class="side-nav-container">
             <ul class="side-nav" id="site-nav"></ul>
@@ -98,6 +128,7 @@
 
     <script src="config.js"></script>
     <script src="nav.js"></script>
+    <script src="madness.js"></script>
     <script>
         initSiteChrome({ headerId: 'site-header', navContentId: 'site-nav', isHome: true });
 

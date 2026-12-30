@@ -1,8 +1,14 @@
 // Midnight Madness 2027: shared by the homepage banner and madness.html.
 //
-// Any element with data-madness-phase="early regular" shows only during the
-// phases it lists. That is how the early bird price, the Register buttons
-// and the homepage banner switch themselves off without a deploy.
+// The HTML holds only the current (early bird) wording. Later wording lives
+// in SLOTS below and is written in when its phase starts, because search
+// engines index hidden text: "Registration is closed" must not be in the page
+// while registration is open.
+//
+// data-madness-phase="early regular" -- removed from the page outside the
+//   listed phases.
+// data-madness-slot="name" -- content replaced from SLOTS, if the current
+//   phase has an entry for that name.
 //
 // Kept separate from config.js because that file mirrors the Configuration
 // sheet. Times are Mountain Standard Time (UTC-7).
@@ -21,7 +27,27 @@
         : now < EVENT_ENDS ? 'closed'
         : 'over';
 
+    const SLOTS = {
+        regular: {
+            cta: 'Register your team',
+            offer: 'Registration closes February 3 at 5 PM.'
+        },
+        closed: {
+            cta: 'Tournament info',
+            status: '<p><strong>Registration is closed.</strong> See you at the Cave!</p>'
+        },
+        over: {
+            status: '<p><strong>The 2027 tournament is over.</strong> Thank you to every team that played!</p>'
+        }
+    };
+
     document.querySelectorAll('[data-madness-phase]').forEach(el => {
-        el.hidden = !el.dataset.madnessPhase.split(' ').includes(phase);
+        if (!el.dataset.madnessPhase.split(' ').includes(phase)) el.remove();
+    });
+
+    const slots = SLOTS[phase] || {};
+    document.querySelectorAll('[data-madness-slot]').forEach(el => {
+        const content = slots[el.dataset.madnessSlot];
+        if (content) el.innerHTML = content;
     });
 })();
